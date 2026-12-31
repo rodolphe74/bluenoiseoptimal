@@ -433,7 +433,7 @@ void MainWindow::on_actionBreak_Regularity_triggered()
                                             1.0, 0.0, 1.0, 5, &ok);
     if (!ok) return;
     
-    int max_teleport = QInputDialog::getInteger(this, tr("Teleport"), tr("max teleport:"), 
+    int max_teleport = QInputDialog::getInt(this, tr("Teleport"), tr("max teleport:"),
                                                 100, 0, 10000, 1, &ok);
     if (!ok) return;
     
@@ -455,7 +455,7 @@ void MainWindow::on_actionBreak_Regularity_triggered()
 void MainWindow::on_actionGenerateRandomPoints_triggered()
 {
     bool ok;
-    int nb = QInputDialog::getInteger(this, tr("Nb Sites"), tr("n:"), 1024, 3, 1000000, 1, &ok);
+    int nb = QInputDialog::getInt(this, tr("Nb Sites"), tr("n:"), 1024, 3, 1000000, 1, &ok);
     if (!ok) return;
     
     QApplication::setOverrideCursor(Qt::WaitCursor);
@@ -469,10 +469,10 @@ void MainWindow::on_actionGenerateRandomPoints_triggered()
 void MainWindow::on_actionGenerateGrid_triggered()
 {
     bool ok;
-    int nx = QInputDialog::getInteger(this, tr("Nx"), tr("nx:"), 32, 3, 10000, 1, &ok);
+    int nx = QInputDialog::getInt(this, tr("Nx"), tr("nx:"), 32, 3, 10000, 1, &ok);
     if (!ok) return;
     
-    int ny = QInputDialog::getInteger(this, tr("Ny"), tr("ny:"), 32, 3, 10000, 1, &ok);
+    int ny = QInputDialog::getInt(this, tr("Ny"), tr("ny:"), 32, 3, 10000, 1, &ok);
     if (!ok) return;
     
     QApplication::setOverrideCursor(Qt::WaitCursor);
@@ -484,7 +484,7 @@ void MainWindow::on_actionGenerateGrid_triggered()
 void MainWindow::on_actionGenerateHextille_triggered()
 {
     bool ok;
-    int nb = QInputDialog::getInteger(this, tr("Nb"), tr("nb:"), 32, 1, 10000, 1, &ok);
+    int nb = QInputDialog::getInt(this, tr("Nb"), tr("nb:"), 32, 1, 10000, 1, &ok);
     if (!ok) return;
     
     QApplication::setOverrideCursor(Qt::WaitCursor);

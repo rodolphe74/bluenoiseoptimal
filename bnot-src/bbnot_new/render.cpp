@@ -3,6 +3,7 @@
 
 // Qt
 #include "opengl_compat.h"
+#include <QColor>
 
 // local
 #include "ramp.h"

@@ -14,7 +14,8 @@ public:
     
     typedef typename Kernel::FT FT;
     typedef typename Kernel::FT       Weight;
-    typedef typename Kernel::Point_2  Point;
+    typedef typename Vbb::Point       Point;
+    typedef typename Kernel::Point_2  Bare_point;
     typedef typename Kernel::Vector_2 Vector;
     typedef typename Kernel::Weighted_point_2 Weighted_point;
     
@@ -57,12 +58,12 @@ public:
 
     // POSITION / WEIGHT //
     
-    const Point& get_position() const 
+    const Bare_point& get_position() const
     { 
         return this->point().point(); 
     }
 
-    void set_position(const Point& p)
+    void set_position(const Bare_point& p)
     {
         FT w = get_weight();
         Weighted_point wp(p, w);
@@ -76,7 +77,7 @@ public:
     
     void set_weight(const FT w)
     {
-        const Point& p = get_position();
+        const Bare_point& p = get_position();
         Weighted_point wp(p, w);
         this->set_point(wp);
     }
@@ -100,7 +101,7 @@ public:
         return m_cell.compute_area();
     }
     
-    Point compute_centroid() const
+    Bare_point compute_centroid() const
     {
         return m_cell.compute_centroid();
     }
