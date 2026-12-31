@@ -1,7 +1,7 @@
 # bluenoiseoptimal
 [Blue Noise through Optimal Transport](https://www.geometry.caltech.edu/BlueNoise/).
 
-![Exemple](samples/bnot_src/staring.png)
+![Exemple](samples/staring.png)
 
 Le dépôt contient les versions originales et les variantes modernisées `_new`, adaptées à CMake, Qt6, CGAL et SuiteSparse récents.
 
