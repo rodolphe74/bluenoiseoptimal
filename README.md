@@ -8,6 +8,16 @@ Blue Noise through Optimal Transport. Le dépôt contient les versions originale
 - **`ibnot_new`** : domaine borné avec densité variable, pour le tramage d’images.
 - **`pbnot_new`** : domaine périodique avec densité constante, pour les analyses spectrales et spatiales.
 
+## Conversion Python : `dat2png`
+
+Le programme **`dat2png`** (`bnot-src/dat2png/dat2png.py`) convertit un fichier `.dat` contenant des coordonnées 2D en une image PNG avec des points noirs sur fond blanc. Il utilise uniquement la bibliothèque standard de Python 3.
+
+```bash
+python3 bnot-src/dat2png/dat2png.py points.dat trame.png --size 5
+```
+
+L’option `--size` règle la taille des points ; `--width`, `--height` et `--margin` permettent de configurer l’image. Voir [la documentation de dat2png](bnot-src/dat2png/README.md) pour toutes les options.
+
 ## Compilation sous Windows avec MSYS2 UCRT64
 
 Les variantes `_new` nécessitent CMake 3.22 ou supérieur, un compilateur C/C++17, Qt6, CGAL et SuiteSparse.
