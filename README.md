@@ -1,8 +1,5 @@
 # bluenoiseoptimal
-
-[from](https://www.geometry.caltech.edu/BlueNoise/)
-
-Blue Noise through Optimal Transport. Le dépôt contient les versions originales et les variantes modernisées `_new`, adaptées à CMake, Qt6, CGAL et SuiteSparse récents.
+[Blue Noise through Optimal Transport](https://www.geometry.caltech.edu/BlueNoise/). Le dépôt contient les versions originales et les variantes modernisées `_new`, adaptées à CMake, Qt6, CGAL et SuiteSparse récents.
 
 ## Outils
 
