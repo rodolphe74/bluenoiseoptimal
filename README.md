@@ -72,3 +72,39 @@ cmake --build build-pbnot-new
 ```
 
 Les exécutables sont générés dans les dossiers `build-bbnot-new`, `build-ibnot-new` et `build-pbnot-new`.
+
+## Compilation sous macOS avec Homebrew
+
+Sur macOS, installer les Command Line Tools Xcode si nécessaire, puis les packages Homebrew :
+
+```bash
+xcode-select --install
+brew install cmake ninja qt@6 cgal suitesparse libomp
+```
+
+`libomp` est nécessaire avec Apple Clang pour la dépendance OpenMP de SuiteSparse. Configurer CMake pour trouver Qt6 et les packages Homebrew :
+
+```bash
+export CMAKE_PREFIX_PATH="$(brew --prefix):$(brew --prefix qt@6)${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
+LIBOMP="$(brew --prefix libomp)"
+```
+
+Les commandes suivantes compilent les trois variantes avec Ninja. Les dossiers `-mac` évitent de réutiliser un cache CMake créé dans un autre environnement :
+
+```bash
+for tool in bbnot ibnot pbnot; do
+  cmake -S "bnot-src/${tool}_new" -B "build-${tool}-new-mac" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DOpenMP_C_FLAGS="-Xpreprocessor -fopenmp -I$LIBOMP/include" \
+    -DOpenMP_C_LIB_NAMES="omp" \
+    -DOpenMP_omp_LIBRARY="$LIBOMP/lib/libomp.dylib" \
+    -DOpenMP_C_INCLUDE_DIR="$LIBOMP/include" \
+    -DOpenMP_CXX_FLAGS="-Xpreprocessor -fopenmp -I$LIBOMP/include" \
+    -DOpenMP_CXX_LIB_NAMES="omp" \
+    -DOpenMP_CXX_INCLUDE_DIR="$LIBOMP/include" || break
+
+  cmake --build "build-${tool}-new-mac" || break
+done
+```
+
+Les exécutables sont générés dans `build-bbnot-new-mac`, `build-ibnot-new-mac` et `build-pbnot-new-mac`.
